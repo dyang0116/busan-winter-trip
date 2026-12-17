@@ -50,6 +50,19 @@ footer{text-align:center;color:var(--muted);font:italic 1rem Georgia,serif;paddi
 @media(max-width:600px){.schedule-panel{padding:17px}.item-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule-item{grid-template-columns:52px minmax(0,1fr);padding:10px}.schedule-controls,.budget-grid{grid-template-columns:1fr}.schedule-time{font-size:.9rem}}
 
 @media(max-width:600px){.flights{grid-template-columns:1fr}.intro,.panel,.daycard{padding:18px}.stats{gap:6px}.stat{padding:9px 4px}}
+
+/* Flexible, time-light planner */
+.flex-item{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffaf3}
+.flex-item-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.flex-item-name{font-weight:650;min-width:0;flex:1}
+.flex-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.flex-fields input,.flex-fields select{width:100%;border:1px solid #e2d7c9;background:#fffdf8;color:var(--ink);border-radius:9px;padding:9px;font:inherit;font-size:.88rem;min-width:0}
+.flex-item-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.flex-item-tools button{border:1px solid var(--line);background:#f5efe6;border-radius:8px;padding:5px 9px;color:var(--ink);cursor:pointer;font-size:.78rem}
+.priority{font-size:.72rem;border-radius:99px;padding:3px 8px;background:#eee7dc;color:#796a5b;white-space:nowrap}
+.priority.must{background:#f6e7e1;color:#965e4b}.priority.maybe{background:#e8eeee;color:#55777a}
+@media(max-width:600px){.flex-fields{grid-template-columns:1fr 1fr}.flex-item{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -65,13 +78,14 @@ footer{text-align:center;color:var(--muted);font:italic 1rem Georgia,serif;paddi
 <div id="d5" class="day"><div class="tag">SLOW MORNING · DEPARTURE</div><h2>最後採買・回家</h2><ul><li><b>海雲台周邊逛逛</b>｜Snoopy 紀念品。</li><li><b>行李寄放</b>｜確認「行李特工」最晚寄放／取件時間。</li><li><b>前往金海機場</b>｜預留交通、報到與安檢時間。</li><li><b>18:55 起飛</b>｜20:25 抵達台灣。</li></ul><div class="transit"><h3>✈️ 前往機場提醒</h3><p class="route-note">計程車車程請出發當天用導航確認，並額外預留跨年假期交通、機場報到與安檢時間。</p></div><div class="transit metro"><h3>🚇 大眾運輸參考</h3><div class="route-row"><span>海雲台站 → 沙上站（地鐵 2 號線）</span><b>約 46–49 分</b></div><div class="route-row"><span>沙上站 → 機場站（金海輕軌）</span><b>約 7 分</b></div><div class="route-row"><span>含候車、轉乘與航廈步行</span><b>約 65–80 分</b></div><p class="route-note"><span class="mode">地鐵 2 號線＋金海輕軌</span>約 56 分鐘為列車行駛時間估算；完整時間需加上候車、沙上站轉乘與機場站步行。回程有行李時，建議多留緩衝。</p></div></div>
 </section>
 <section class="schedule-panel focus-keep" id="schedulePanel">
-  <div class="schedule-top"><div><div class="kicker">FLEXIBLE DAILY PLANNER</div><h2 style="margin:4px 0">行程時間軸・自由編輯</h2></div><div class="schedule-actions"><button class="action-btn" id="focusBtn">手機專注模式</button><button class="action-btn" id="resetSchedule">重設時間安排</button></div></div>
-  <p class="schedule-intro">時間目前不確定也沒關係。先選擇每日出發時間，再填寫各站停留時間與前往下一站的交通時間，系統會自動推算後續時段。所有修改只保存在這台裝置的瀏覽器。</p>
-  <div class="schedule-controls"><label class="field">當日出發時間（可留白）<input type="time" id="dayStart" aria-label="當日出發時間"></label><label class="field">當日備註<input type="text" id="dayNote" placeholder="例如：膠囊列車已預約 11:30"></label></div>
-  <div id="scheduleList" class="schedule-list"></div>
-  <div class="schedule-summary" id="scheduleSummary">尚未安排時間。填入出發時間與停留／交通時間後，會自動計算各站預估時段。</div>
-  <div class="budget-box"><b>當日花費紀錄（韓元 ₩）</b><div class="budget-grid"><label class="field">預算<input type="number" min="0" step="1000" id="dayBudget" placeholder="例如 100000"></label><label class="field">實際花費<input type="number" min="0" step="1000" id="daySpent" placeholder="例如 65000"></label></div><p class="small" id="budgetSummary">可先留白，之後再補。</p></div>
-  <div class="schedule-actions" style="margin-top:14px"><button class="action-btn primary" id="addStop">＋ 新增一站</button></div>
+  <div class="schedule-top"><div><div class="kicker">FLEXIBLE TRAVEL PLANNER</div><h2 style="margin:4px 0">彈性行程・一起編輯</h2></div><div class="schedule-actions"><button class="action-btn" id="focusBtn">手機專注模式</button><button class="action-btn" id="resetSchedule">恢復初始行程</button></div></div>
+  <p class="schedule-intro">不用排死每個時間！只要決定大致時段、景點優先級和預約狀態。確定有預約的活動才另外記下指定時間；其他時間都可以留白，當天依心情和體力調整。</p>
+  <div class="schedule-controls"><label class="field">當日旅行備註（可留白）<input type="text" id="dayNote" placeholder="例如：想睡晚一點／看天氣決定是否去海邊"></label><label class="field">固定時間提醒（選填）<input type="text" id="fixedNote" placeholder="例如：膠囊列車 11:30（已預約）"></label></div>
+  <div class="schedule-list" id="scheduleList"></div>
+  <div class="schedule-summary" id="scheduleSummary">先依照喜好標記必去、順路再去或備選景點即可。</div>
+  <div class="schedule-actions" style="margin-top:14px"><button class="action-btn primary" id="addStop">＋ 新增景點／活動</button></div>
+  <div class="budget-box"><b>每日花費（選填，韓元 ₩）</b><div class="budget-grid"><label class="field">預算<input type="number" min="0" step="1000" id="dayBudget" placeholder="不一定要先設定"></label><label class="field">實際花費<input type="number" min="0" step="1000" id="daySpent" placeholder="旅途中再補"></label></div><p class="small" id="budgetSummary">預算不是必填項目。</p></div>
+  <p class="route-note">此版本的個人修改暫存在目前瀏覽器。尚未接上 Supabase，因此你和女朋友的修改目前不會跨裝置同步；確認版面與操作方式後，再整合雙人雲端同步。</p>
 </section>
 <section class="panel"><h2>03 / Map Shortcuts</h2><p class="small">點擊開啟 Google Maps 搜尋當日景點；交通時間為行程規劃估算，包含不同程度的步行／候車緩衝，並非即時班表。出發前請用 Naver Map 或 KakaoMap 確認公車與地鐵班次。</p><div class="maplinks"><a target="_blank" href="https://map.naver.com/">Naver Map</a><a target="_blank" href="https://map.kakao.com/">KakaoMap</a>
 <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Beach+Busan">海雲台</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gamcheon+Culture+Village+Busan">甘川洞</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Huinnyeoul+Culture+Village+Busan">白淺灘</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Arte+Museum+Busan">Arte Museum</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gwangalli+Beach+Busan">廣安里</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Blueline+Park+Mipo">尾浦</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Cheongsapo+Busan">青沙浦</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jeonpo+Cafe+Street+Busan">田浦咖啡街</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Spa+Land+Centum+City">Spa Land</a></div></section>
@@ -89,38 +103,35 @@ footer{text-align:center;color:var(--muted);font:italic 1rem Georgia,serif;paddi
 <script>
 const tabs=[...document.querySelectorAll('.tabs button')],days=[...document.querySelectorAll('.day')];
 let activeDay='d1';
-tabs.forEach(b=>b.addEventListener('click',()=>{setDay(b.dataset.day);}));
-function setDay(id){activeDay=id;tabs.forEach(x=>x.classList.toggle('active',x.dataset.day===id));days.forEach(d=>d.classList.toggle('active',d.id===id));renderSchedule();}
-const daySeeds={
- d1:['金海機場／購買 T-money','前往 UH Continental CenterPoint／辦理入住','海雲台海灘散步','水邊最高豬肉湯飯','海雲台傳統夜市'],
- d2:['甘川洞文化村／韓服體驗、手翻書','白淺灘文化村／Having Moment','影島散步／足浴咖啡廳','Arte Museum','廣安里看海與晚餐'],
- d3:['尾浦 Mipo／膠囊列車報到','Sky Capsule 膠囊列車','青沙浦咖啡廳／DIART 或 Liberia','青沙浦海岸／海岸列車、滑坡車','海雲台迎月路','海理團路／晚餐'],
+tabs.forEach(b=>b.addEventListener('click',()=>setDay(b.dataset.day)));
+function setDay(id){activeDay=id;tabs.forEach(x=>x.classList.toggle('active',x.dataset.day===id));days.forEach(d=>d.classList.toggle('active',d.id===id));render();}
+const seeds={
+ d1:['金海機場／購買 T-money','入住 UH Continental CenterPoint','海雲台海灘散步','水邊最高豬肉湯飯','海雲台傳統夜市'],
+ d2:['甘川洞文化村／韓服體驗、手翻書','Working Holiday 午餐','白淺灘文化村／Having Moment','影島散步／足浴咖啡廳','Arte Museum','廣安里看海與晚餐'],
+ d3:['尾浦 Mipo／膠囊列車報到','Sky Capsule 膠囊列車','青沙浦咖啡廳／DIART 或 Liberia','青沙浦海岸／海岸列車、滑坡車','海雲台迎月路','海理團路／伴手禮','味贊王烤肉'],
  d4:['西面／Strut Coffee、Bracket Table、Object','田浦咖啡街','Spa Land','新世界百貨 Centum City／XEXYMIX'],
  d5:['海雲台周邊／Snoopy 紀念品','行李寄放／取件','前往金海機場／搭機返台']
 };
-const dayNames={d1:'Day 1 · 12/29',d2:'Day 2 · 12/30',d3:'Day 3 · 12/31',d4:'Day 4 · 01/01',d5:'Day 5 · 01/02'};
-const storageKey='busan-flexible-schedule-v1';
-let planner=loadPlanner();
-function loadPlanner(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const id of Object.keys(daySeeds)){if(!v[id])v[id]={start:'',note:'',budget:'',spent:'',items:daySeeds[id].map(title=>({title,duration:'',travel:'',status:'待確認'}))};}return v;}catch(e){return Object.fromEntries(Object.entries(daySeeds).map(([id,items])=>[id,{start:'',note:'',budget:'',spent:'',items:items.map(title=>({title,duration:'',travel:'',status:'待確認'}))}]));}}
-function savePlanner(){localStorage.setItem(storageKey,JSON.stringify(planner));}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function addMinutes(time,mins){if(!time||mins===null)return '';let [h,m]=time.split(':').map(Number);let n=h*60+m+mins;if(n>=1440)return '隔日 '+String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
-function mins(v){return v!==''&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;}
-function renderSchedule(){const d=planner[activeDay];document.querySelector('#dayStart').value=d.start||'';document.querySelector('#dayNote').value=d.note||'';document.querySelector('#dayBudget').value=d.budget||'';document.querySelector('#daySpent').value=d.spent||'';
- let cursor=d.start||'',complete=!!cursor,total=0,known=0,html='';
- d.items.forEach((it,i)=>{let duration=mins(it.duration),travel=mins(it.travel),begin=cursor,end='';if(begin&&duration!==null){end=addMinutes(begin,duration);total+=duration;known++;}else if(duration!==null){total+=duration;known++;}let statusClass=it.status==='已預約'?'booked':(it.status==='免預約'?'no-book':'');let timeText=begin?(end?`${begin}–${end}`:begin):'未安排';html+=`<article class="schedule-item"><div class="schedule-time">${esc(timeText)}<small>STOP ${i+1}</small></div><div class="item-main"><div class="item-title"><span>${esc(it.title)}</span><span class="status ${statusClass}">${esc(it.status||'待確認')}</span></div><div class="item-fields"><label class="field">景點／活動名稱<input data-i="${i}" data-k="title" value="${esc(it.title)}"></label><label class="field">停留時間（分鐘）<input type="number" min="0" step="5" data-i="${i}" data-k="duration" value="${esc(it.duration)}" placeholder="未定"></label><label class="field">前往下一站（分鐘）<input type="number" min="0" step="5" data-i="${i}" data-k="travel" value="${esc(it.travel)}" placeholder="未定"></label><label class="field">預約狀態<select data-i="${i}" data-k="status"><option ${it.status==='待確認'?'selected':''}>待確認</option><option ${it.status==='已預約'?'selected':''}>已預約</option><option ${it.status==='免預約'?'selected':''}>免預約</option></select></label></div><div class="item-tools"><button data-move="up" data-i="${i}" ${i===0?'disabled':''}>↑ 上移</button><button data-move="down" data-i="${i}" ${i===d.items.length-1?'disabled':''}>↓ 下移</button><button data-remove="${i}">刪除此站</button></div></div></article>`;
- if(cursor&&duration!==null&&travel!==null)cursor=addMinutes(end,travel);else cursor='';
- });
- document.querySelector('#scheduleList').innerHTML=html||'<p class="small">目前沒有行程，請新增一站。</p>';
- document.querySelector('#scheduleSummary').textContent=d.start?`從 ${d.start} 出發；已填寫 ${known}/${d.items.length} 站的停留時間，已知停留時間合計 ${total} 分鐘。若中途有未填的時間，後續時段會顯示未安排。`:'尚未安排時間。填入出發時間與停留／交通時間後，會自動計算各站預估時段。';
- const b=mins(d.budget),s=mins(d.spent);document.querySelector('#budgetSummary').textContent=(b!==null||s!==null)?`預算：${b===null?'未設定':'₩'+b.toLocaleString('en-US')}　｜　實際：${s===null?'尚未記錄':'₩'+s.toLocaleString('en-US')}${b!==null&&s!==null?(s>b?'　（已超出預算）':`　（剩餘 ₩${(b-s).toLocaleString('en-US')}）`):''}`:'可先留白，之後再補。';
+const labels={d1:'DAY 1 · 12/29',d2:'DAY 2 · 12/30',d3:'DAY 3 · 12/31',d4:'DAY 4 · 01/01',d5:'DAY 5 · 01/02'};
+const key='busan-flex-plan-v2';
+function blankDay(id){return {note:'',fixed:'',budget:'',spent:'',items:seeds[id].map(title=>({title,priority:'必去',slot:'未指定',booking:'待確認',memo:''}))};}
+function load(){let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){};for(const id of Object.keys(seeds)){if(!saved[id])saved[id]=blankDay(id);else {saved[id].items ||= blankDay(id).items;}}return saved;}
+let plan=load();
+function save(){localStorage.setItem(key,JSON.stringify(plan));}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){const d=plan[activeDay];document.querySelector('#dayNote').value=d.note||'';document.querySelector('#fixedNote').value=d.fixed||'';document.querySelector('#dayBudget').value=d.budget||'';document.querySelector('#daySpent').value=d.spent||'';
+ let html='';d.items.forEach((it,i)=>{const pc=it.priority==='必去'?'must':it.priority==='有空再去'?'maybe':'';html+=`<article class="flex-item"><div class="flex-item-top"><div class="flex-item-name">${i+1}. ${esc(it.title)}</div><span class="priority ${pc}">${esc(it.priority)}</span></div><div class="flex-fields"><label class="field">景點／活動名稱<input data-i="${i}" data-k="title" value="${esc(it.title)}"></label><label class="field">大致時段<select data-i="${i}" data-k="slot"><option ${it.slot==='未指定'?'selected':''}>未指定</option><option ${it.slot==='上午'?'selected':''}>上午</option><option ${it.slot==='中午'?'selected':''}>中午</option><option ${it.slot==='下午'?'selected':''}>下午</option><option ${it.slot==='晚上'?'selected':''}>晚上</option></select></label><label class="field">優先級<select data-i="${i}" data-k="priority"><option ${it.priority==='必去'?'selected':''}>必去</option><option ${it.priority==='有空再去'?'selected':''}>有空再去</option><option ${it.priority==='備選'?'selected':''}>備選</option></select></label><label class="field">預約狀態<select data-i="${i}" data-k="booking"><option ${it.booking==='待確認'?'selected':''}>待確認</option><option ${it.booking==='已預約'?'selected':''}>已預約</option><option ${it.booking==='免預約'?'selected':''}>免預約</option></select></label><label class="field" style="grid-column:span 2">備註／固定時間<input data-i="${i}" data-k="memo" value="${esc(it.memo)}" placeholder="例如：已訂 11:30；想喝黑芝麻拿鐵"></label></div><div class="flex-item-tools"><button data-move="up" data-i="${i}" ${i===0?'disabled':''}>↑ 上移</button><button data-move="down" data-i="${i}" ${i===d.items.length-1?'disabled':''}>↓ 下移</button><button data-remove="${i}">移除</button></div></article>`;});
+ document.querySelector('#scheduleList').innerHTML=html||'<p class="small">今天還沒有安排景點，可以新增一站。</p>';
+ const counts=['必去','有空再去','備選'].map(p=>`${p} ${d.items.filter(x=>x.priority===p).length}`).join('　·　');document.querySelector('#scheduleSummary').textContent=`${labels[activeDay]}　｜　${counts}。不需要填寫確切時間，保留順序與大致時段即可。`;
+ const b=Number(d.budget),s=Number(d.spent);document.querySelector('#budgetSummary').textContent=(d.budget||d.spent)?`預算：${d.budget?'₩'+b.toLocaleString('en-US'):'未設定'}　｜　實際：${d.spent?'₩'+s.toLocaleString('en-US'):'尚未記錄'}${d.budget&&d.spent?(s>b?'　（超出預算）':`　（剩餘 ₩${(b-s).toLocaleString('en-US')}）`):''}`:'預算不是必填項目。';
 }
-document.querySelector('#schedulePanel').addEventListener('change',e=>{const t=e.target;if(t.id==='dayStart')planner[activeDay].start=t.value;else if(t.id==='dayNote')planner[activeDay].note=t.value;else if(t.id==='dayBudget')planner[activeDay].budget=t.value;else if(t.id==='daySpent')planner[activeDay].spent=t.value;else if(t.dataset.i!==undefined&&t.dataset.k){planner[activeDay].items[Number(t.dataset.i)][t.dataset.k]=t.value;}else return;savePlanner();renderSchedule();});
-document.querySelector('#schedulePanel').addEventListener('click',e=>{const t=e.target;if(t.dataset.move){let i=Number(t.dataset.i),j=t.dataset.move==='up'?i-1:i+1,arr=planner[activeDay].items;if(j>=0&&j<arr.length){[arr[i],arr[j]]=[arr[j],arr[i]];savePlanner();renderSchedule();}}if(t.dataset.remove!==undefined){planner[activeDay].items.splice(Number(t.dataset.remove),1);savePlanner();renderSchedule();}});
-document.querySelector('#addStop').addEventListener('click',()=>{planner[activeDay].items.push({title:'新景點／活動',duration:'',travel:'',status:'待確認'});savePlanner();renderSchedule();});
-document.querySelector('#resetSchedule').addEventListener('click',()=>{if(!confirm('確定要清除所有每日時間、備註、預約狀態與預算，並恢復原始景點清單？'))return;localStorage.removeItem(storageKey);planner=loadPlanner();renderSchedule();});
+const panel=document.querySelector('#schedulePanel');
+panel.addEventListener('change',e=>{const t=e.target,d=plan[activeDay];if(t.id==='dayNote')d.note=t.value;else if(t.id==='fixedNote')d.fixed=t.value;else if(t.id==='dayBudget')d.budget=t.value;else if(t.id==='daySpent')d.spent=t.value;else if(t.dataset.i!==undefined&&t.dataset.k)d.items[Number(t.dataset.i)][t.dataset.k]=t.value;else return;save();render();});
+panel.addEventListener('click',e=>{const t=e.target,arr=plan[activeDay].items;if(t.dataset.move){const i=Number(t.dataset.i),j=t.dataset.move==='up'?i-1:i+1;if(j>=0&&j<arr.length)[arr[i],arr[j]]=[arr[j],arr[i]];save();render();}if(t.dataset.remove!==undefined){arr.splice(Number(t.dataset.remove),1);save();render();}});
+document.querySelector('#addStop').addEventListener('click',()=>{plan[activeDay].items.push({title:'新景點／活動',priority:'備選',slot:'未指定',booking:'待確認',memo:''});save();render();});
+document.querySelector('#resetSchedule').addEventListener('click',()=>{if(!confirm('確定要恢復五天的初始景點清單？目前在這個彈性規劃器中的修改會被清除。'))return;plan=Object.fromEntries(Object.keys(seeds).map(id=>[id,blankDay(id)]));save();render();});
 document.querySelector('#focusBtn').addEventListener('click',()=>{document.body.classList.toggle('focus-mode');document.querySelector('#focusBtn').textContent=document.body.classList.contains('focus-mode')?'離開專注模式':'手機專注模式';});
-renderSchedule();
+render();
 const boxes=[...document.querySelectorAll('#checks input')];function update(){let n=0;boxes.forEach(b=>{const v=localStorage.getItem('busan-'+b.dataset.id)==='1';b.checked=v;if(v)n++;});document.querySelector('#bar').style.width=(n/boxes.length*100)+'%';document.querySelector('#count').textContent=`${n} / ${boxes.length} completed`;}boxes.forEach(b=>b.addEventListener('change',()=>{localStorage.setItem('busan-'+b.dataset.id,b.checked?'1':'0');update();}));update();
 </script>
 </body></html>

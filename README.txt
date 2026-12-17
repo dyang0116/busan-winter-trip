@@ -1,7 +1,11 @@
-釜山冬日五天四夜網站
-1. 將 index.html 上傳到 GitHub repository 的根目錄。
-2. Repository → Settings → Pages。
-3. Build and deployment → Source 選 Deploy from a branch。
-4. Branch 選 main，資料夾選 /(root)，按 Save。
-5. 等待部署完成後，在 Pages 頁面點 Visit site。
-注意：GitHub Pages 網站公開可瀏覽；待辦勾選狀態保存在每台裝置自己的瀏覽器，不會跨裝置同步。
+釜山冬日五天四夜｜彈性行程預覽版
+
+內容：
+- 保留原本五天景點、航班、住宿、交通估算、地圖捷徑與待辦。
+- 將逐站精確時間軸改為「上午／中午／下午／晚上／未指定」。
+- 景點可標記必去／有空再去／備選，並記錄預約狀態與備註。
+- 可新增、刪除、上下移動景點。
+- 每日備註、固定時間提醒與選填預算。
+- 修改目前只存在此瀏覽器 LocalStorage；此預覽版尚未連接 Supabase，不能跨裝置同步。
+
+部署：將 HTML 改名為 index.html，上傳至 GitHub Repository 的 main 分支根目錄。建議先本機預覽確認，再覆蓋線上版本。
