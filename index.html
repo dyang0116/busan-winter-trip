@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5efe5">
+<title>Busan Winter Trip｜釜山冬日五天四夜</title>
+<style>
+:root{--cream:#f6f0e6;--paper:#fffdf8;--ink:#433d36;--muted:#8d8175;--clay:#b47f68;--blue:#7898a3;--line:#e8ded1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;line-height:1.7}
+header{padding:54px 20px 42px;text-align:center;background:linear-gradient(150deg,#e9dfd0,#f8f3eb 55%,#dce8e8)}
+.kicker{letter-spacing:.22em;font-size:.72rem;color:#806f60}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.1;margin:14px 0;color:#665447}.hero p{color:#74685e}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 70px}.intro,.panel,.daycard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 8px 28px #6654470b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#f4eee5;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-family:Georgia,serif;font-size:1.1rem}
+h2{font-family:Georgia,serif;font-weight:500;font-size:1.8rem;margin:0 0 14px;color:#87644f}h3{font-size:1.05rem;margin:18px 0 6px}
+.small{font-size:.85rem;color:var(--muted)}.flights{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flight{padding:15px;border-radius:16px;background:#f5f0e8}.time{font:2rem Georgia,serif;color:#8b6653}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button,.pill{border:1px solid var(--line);background:#f3ede4;color:var(--ink);border-radius:999px;padding:10px 15px;white-space:nowrap;cursor:pointer}.tabs button.active{background:var(--clay);color:white;border-color:var(--clay)}
+.day{display:none}.day.active{display:block}.dayhead{display:flex;justify-content:space-between;gap:12px;align-items:start}.tag{font-size:.72rem;letter-spacing:.12em;color:#9b725f}
+ul{padding-left:1.2rem}li{margin:8px 0}.food{background:#f7f1e9;border-radius:14px;padding:13px;margin-top:14px}
+.checks label{display:flex;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}input[type=checkbox]{accent-color:var(--clay);width:18px;height:18px}.progress{height:8px;background:#eee5da;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:var(--clay);transition:width .2s}
+a{color:#8b6653} .maplinks a{display:inline-block;margin:5px 5px 5px 0;padding:8px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;background:#fffaf2;font-size:.88rem}
+footer{text-align:center;color:var(--muted);font:italic 1rem Georgia,serif;padding:25px}
+@media(max-width:600px){.flights{grid-template-columns:1fr}.intro,.panel,.daycard{padding:18px}.stats{gap:6px}.stat{padding:9px 4px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="kicker">A WINTER JOURNAL · KOREA</div><h1>Our Winter<br>in Busan ♡</h1><p>釜山・冬日五天四夜　｜　2026.12.29 — 2027.01.02</p></div></header>
+<main class="wrap">
+<section class="intro"><div class="kicker">THE LITTLE GETAWAY</div><h2>海風、咖啡與新年</h2><p>海雲台作為旅行基地，走訪甘川洞、影島、廣安里與西面，在海岸列車和咖啡香中迎接新的一年。</p><div class="stats"><div class="stat"><b>5 DAYS</b><span class="small">旅程天數</span></div><div class="stat"><b>4 NIGHTS</b><span class="small">住宿晚數</span></div><div class="stat"><b>NEW YEAR</b><span class="small">跨年旅行</span></div></div></section>
+<section class="panel"><h2>01 / Flights & Stay</h2><div class="flights"><div class="flight"><span class="small">去程・12/29（二）</span><div class="time">14:25 → 17:40</div><span class="small">台灣 → 釜山</span></div><div class="flight"><span class="small">回程・01/02（六）</span><div class="time">18:55 → 20:25</div><span class="small">釜山 → 台灣</span></div></div><h3>住宿｜UH Continental CenterPoint</h3><p>海雲台・12/29–01/02<br><span class="small">免費取消期限：2026/12/24 23:59（KST）。Shilla Stay Busan Haeundae 已取消。</span></p></section>
+<section class="panel"><h2>02 / Daily Itinerary</h2><div class="tabs" role="tablist"><button class="active" data-day="d1">DAY 1 · 12/29</button><button data-day="d2">DAY 2 · 12/30</button><button data-day="d3">DAY 3 · 12/31</button><button data-day="d4">DAY 4 · 01/01</button><button data-day="d5">DAY 5 · 01/02</button></div>
+<div id="d1" class="day active"><div class="dayhead"><div><div class="tag">ARRIVAL · HAEUNDAE</div><h2>海雲台初見面</h2></div><span class="pill">抵達日</span></div><ul><li><b>金海機場 CU</b>｜國際線航廈 1 樓入境大廳，出關後往左、Gate 1 附近，購買 T-money 並儲值。</li><li><b>入住 UH Continental CenterPoint</b></li><li><b>海雲台海灘散步</b>、周邊小店逛逛</li><li><b>水邊最高豬肉湯飯（海雲台店）</b>｜原筆記營業時間 24 小時，出發前再確認。</li><li><b>海雲台傳統夜市</b>｜糖餅、海鮮煎餅、似顏繪、海鮮刀削麵。</li></ul><div class="food">🍴 今日主題：抵達、入住、海邊散步與夜市小吃。</div></div>
+<div id="d2" class="day"><div class="tag">CULTURE & OCEAN</div><h2>山城與海岸漫遊</h2><ul><li><b>甘川洞文化村</b>｜韓服體驗、手翻書。</li><li><b>白淺灘文化村</b>｜Having Moment 黑芝麻奶霜拿鐵。</li><li><b>影島散步</b>｜足浴咖啡廳、Arte Museum。</li><li><b>廣安里看海散步</b></li></ul><div class="food">🍴 午餐：Working Holiday<br>晚餐候選：廣安里彥陽烤肉（預訂）／83 烤肉（備選）。</div><p class="small">跨區移動較多，建議預留交通時間，可搭配計程車。</p></div>
+<div id="d3" class="day"><div class="tag">NEW YEAR'S EVE</div><h2>海岸列車・跨年夜</h2><ul><li><b>海雲台尾浦 Mipo</b>｜膠囊列車起點。</li><li><b>Sky Capsule 膠囊列車</b>｜確認預約時段與票券。</li><li><b>青沙浦咖啡廳</b>｜DIART Coffee / Liberia Coffee。</li><li><b>青沙浦海岸</b>｜海岸列車平交道拍照、海岸列車／滑坡車。</li><li><b>海雲台迎月路</b></li><li><b>海理團路</b>｜伴手禮、海苔煎餅。</li></ul><div class="food">🍴 晚餐候選：海雲臺味贊王烤肉（預訂）。</div><p class="small">原訂膠囊列車預約提醒日為 11/29，請確認是否已完成訂位。跨年後交通也建議先安排。</p></div>
+<div id="d4" class="day"><div class="tag">COFFEE & SHOPPING</div><h2>咖啡與購物日</h2><ul><li><b>西面</b>｜Strut Coffee、Bracket Table、Object。</li><li><b>田浦咖啡街</b></li><li><b>Spa Land</b>｜汗蒸幕放鬆。</li><li><b>新世界百貨 Centum City</b>｜XEXYMIX、新世界百貨購物。</li></ul><div class="food">🍴 晚餐備選：西面烤肋排、炸雞、李在模披薩、Shake Shack。</div></div>
+<div id="d5" class="day"><div class="tag">SLOW MORNING · DEPARTURE</div><h2>最後採買・回家</h2><ul><li><b>海雲台周邊逛逛</b>｜Snoopy 紀念品。</li><li><b>行李寄放</b>｜確認「行李特工」最晚寄放／取件時間。</li><li><b>前往金海機場</b>｜預留交通、報到與安檢時間。</li><li><b>18:55 起飛</b>｜20:25 抵達台灣。</li></ul></div>
+</section>
+<section class="panel"><h2>03 / Map Shortcuts</h2><p class="small">點擊開啟 Google Maps 搜尋當日景點；實際路線與交通時間依當天狀況為準。</p><div class="maplinks">
+<a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Beach+Busan">海雲台</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gamcheon+Culture+Village+Busan">甘川洞</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Huinnyeoul+Culture+Village+Busan">白淺灘</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Arte+Museum+Busan">Arte Museum</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gwangalli+Beach+Busan">廣安里</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Blueline+Park+Mipo">尾浦</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Cheongsapo+Busan">青沙浦</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jeonpo+Cafe+Street+Busan">田浦咖啡街</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Spa+Land+Centum+City">Spa Land</a></div></section>
+<section class="panel"><h2>04 / Before We Go</h2><p class="small">勾選後會保存在這台裝置的瀏覽器中。</p><div class="progress"><div class="bar" id="bar"></div></div><p id="count" class="small">0 / 7 completed</p><div class="checks" id="checks">
+<label><input type="checkbox" data-id="capsule"> 膠囊列車預約（原提醒日 11/29）</label>
+<label><input type="checkbox" data-id="pass"> Busan Pass BIG 5 方案確認</label>
+<label><input type="checkbox" data-id="insurance"> 旅遊保險辦理</label>
+<label><input type="checkbox" data-id="esim"> eSIM 申辦</label>
+<label><input type="checkbox" data-id="tmoney"> T-money 購買與儲值</label>
+<label><input type="checkbox" data-id="luggage"> 確認行李特工寄放／取件時間</label>
+<label><input type="checkbox" data-id="taxi"> 計程車交通備註與預算</label>
+</div></section>
+<footer>“ May our days be filled with sea breeze & little discoveries. ”<br>BUSAN · KOREA · 2026—2027 ♡</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')],days=[...document.querySelectorAll('.day')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));days.forEach(d=>d.classList.toggle('active',d.id===b.dataset.day));}));
+const boxes=[...document.querySelectorAll('#checks input')];
+function update(){let n=0;boxes.forEach(b=>{const v=localStorage.getItem('busan-'+b.dataset.id)==='1';b.checked=v;if(v)n++;});document.querySelector('#bar').style.width=(n/boxes.length*100)+'%';document.querySelector('#count').textContent=`${n} / ${boxes.length} completed`;}
+boxes.forEach(b=>b.addEventListener('change',()=>{localStorage.setItem('busan-'+b.dataset.id,b.checked?'1':'0');update();}));update();
+</script>
+</body></html>
