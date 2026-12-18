@@ -74,11 +74,39 @@ details.panel[open]>summary::after{content:"－";background:#eee5d9}
 details.panel>.section-content{padding:0 22px 22px}
 @media(max-width:600px){details.panel>summary{padding:18px}details.panel>.section-content{padding:0 18px 18px}}
 
+
+/* Supabase shared trip sync */
+.cloud-panel{background:#fffdf8;border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 28px #6654470b}
+.cloud-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.cloud-row input{flex:1;min-width:180px;border:1px solid #e2d7c9;background:#fffdf8;color:var(--ink);border-radius:9px;padding:10px;font:inherit}
+.cloud-btn{border:1px solid var(--line);background:#f5efe6;color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit;font-size:.86rem}.cloud-btn.primary{background:var(--clay);border-color:var(--clay);color:#fff}.cloud-btn:disabled{opacity:.5;cursor:not-allowed}
+#cloudStatus{font-size:.86rem;color:var(--muted);margin:10px 0 0;white-space:pre-wrap}.cloud-warning{background:#f7f2ea;border-radius:13px;padding:12px;margin-top:12px;font-size:.88rem}.cloud-hidden{display:none!important}
+
 </style>
 </head>
 <body>
 <header><div class="hero"><div class="kicker">A WINTER JOURNAL · KOREA</div><h1>Our Winter<br>in Busan ♡</h1><p>釜山・冬日五天四夜　｜　2026.12.29 — 2027.01.02</p></div></header>
 <main class="wrap">
+
+<section class="cloud-panel" id="cloudPanel">
+  <div class="kicker">SHARED TRIP SPACE</div>
+  <h2 style="margin:4px 0 10px">雙人行程同步</h2>
+  <div id="authArea">
+    <p class="small">使用已加入行程白名單的 Email 登入。兩人登入後即可共同編輯同一份行程。</p>
+    <div class="cloud-row" style="margin:10px 0"><input id="authEmail" type="email" autocomplete="email" placeholder="Email"><input id="authPassword" type="password" autocomplete="current-password" placeholder="密碼（至少 6 碼）"></div>
+    <div class="cloud-row"><button class="cloud-btn primary" id="loginBtn">登入</button><button class="cloud-btn" id="signupBtn">建立帳號</button></div>
+  </div>
+  <div id="signedArea" class="cloud-hidden">
+    <div class="cloud-row"><span class="small" id="signedEmail"></span><button class="cloud-btn" id="logoutBtn">登出</button></div>
+    <div id="importArea" class="cloud-warning cloud-hidden">
+      <b>尚未建立完整的雲端行程</b>
+      <p style="margin:5px 0 10px">請確認目前這台裝置就是保有正確行程內容的裝置。按下匯入後，這台裝置的五天行程與待辦清單會寫入共享雲端，供另一位使用者同步。</p>
+      <button class="cloud-btn primary" id="importBtn">匯入目前裝置行程到雲端</button>
+    </div>
+    <div id="pendingArea" class="cloud-warning cloud-hidden">另一位使用者有更新行程。你目前正在編輯內容，避免覆蓋尚未儲存的修改，請完成編輯後再套用。<button class="cloud-btn" id="applyRemoteBtn" style="margin-left:8px">套用雲端更新</button></div>
+  </div>
+  <p id="cloudStatus" aria-live="polite">雲端同步尚未連線。</p>
+</section>
+
 <section class="intro"><div class="kicker">THE LITTLE GETAWAY</div><h2>海風、咖啡與新年</h2><p>海雲台作為旅行基地，走訪甘川洞、影島、廣安里與西面，在海岸列車和咖啡香中迎接新的一年。</p><div class="stats"><div class="stat"><b>5 DAYS</b><span class="small">旅程天數</span></div><div class="stat"><b>4 NIGHTS</b><span class="small">住宿晚數</span></div><div class="stat"><b>NEW YEAR</b><span class="small">跨年旅行</span></div></div></section>
 <details class="panel" open><summary><h2>01 / Flights & Stay</h2></summary><div class="section-content"><div class="flights"><div class="flight"><span class="small">去程・12/29（二）</span><div class="time">14:25 → 17:40</div><span class="small">台灣 → 釜山</span></div><div class="flight"><span class="small">回程・01/02（六）</span><div class="time">18:55 → 20:25</div><span class="small">釜山 → 台灣</span></div></div><h3>住宿｜UH Continental CenterPoint</h3><p>海雲台・12/29–01/02<br><span class="small">免費取消期限：2026/12/24 23:59（KST）。Shilla Stay Busan Haeundae 已取消。</span></p></div></details>
 <details class="panel focus-keep" id="dailySection" open><summary><h2>02 / Daily Itinerary</h2></summary><div class="section-content"><section class="panel focus-keep" id="dailyPanel"><div class="tabs" role="tablist"><button class="active" data-day="d1">DAY 1 · 12/29</button><button data-day="d2">DAY 2 · 12/30</button><button data-day="d3">DAY 3 · 12/31</button><button data-day="d4">DAY 4 · 01/01</button><button data-day="d5">DAY 5 · 01/02</button></div>
@@ -96,11 +124,11 @@ details.panel>.section-content{padding:0 22px 22px}
   <div class="schedule-summary" id="scheduleSummary">先依照喜好標記必去、順路再去或備選景點即可。</div>
   <div class="schedule-actions" style="margin-top:14px"><button class="action-btn primary" id="addStop">＋ 新增景點／活動</button></div>
   <div class="budget-box"><b>每日花費（選填，韓元 ₩）</b><div class="budget-grid"><label class="field">預算<input type="number" min="0" step="1000" id="dayBudget" placeholder="不一定要先設定"></label><label class="field">實際花費<input type="number" min="0" step="1000" id="daySpent" placeholder="旅途中再補"></label></div><p class="small" id="budgetSummary">預算不是必填項目。</p></div>
-  <p class="route-note">此版本的個人修改暫存在目前瀏覽器。尚未接上 Supabase，因此你和女朋友的修改目前不會跨裝置同步；確認版面與操作方式後，再整合雙人雲端同步。</p>
+  <p class="route-note">登入後，行程與待辦清單會同步到兩人共用的雲端；未登入時仍會暫存在目前瀏覽器。</p>
 </section></div></details>
 <details class="panel" open><summary><h2>03 / Map Shortcuts</h2></summary><div class="section-content"><p class="small">點擊開啟 Google Maps 搜尋當日景點；交通時間為行程規劃估算，包含不同程度的步行／候車緩衝，並非即時班表。出發前請用 Naver Map 或 KakaoMap 確認公車與地鐵班次。</p><div class="maplinks"><a target="_blank" href="https://map.naver.com/">Naver Map</a><a target="_blank" href="https://map.kakao.com/">KakaoMap</a>
 <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Beach+Busan">海雲台</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gamcheon+Culture+Village+Busan">甘川洞</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Huinnyeoul+Culture+Village+Busan">白淺灘</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Arte+Museum+Busan">Arte Museum</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gwangalli+Beach+Busan">廣安里</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Haeundae+Blueline+Park+Mipo">尾浦</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Cheongsapo+Busan">青沙浦</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jeonpo+Cafe+Street+Busan">田浦咖啡街</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Spa+Land+Centum+City">Spa Land</a></div></div></details>
-<details class="panel" open><summary><h2>04 / Before We Go</h2></summary><div class="section-content"><p class="small">勾選後會保存在這台裝置的瀏覽器中。</p><div class="progress"><div class="bar" id="bar"></div></div><p id="count" class="small">0 / 7 completed</p><div class="checks" id="checks">
+<details class="panel" open><summary><h2>04 / Before We Go</h2></summary><div class="section-content"><p class="small">勾選後會保存在這台裝置；登入後也會同步到共享雲端。</p><div class="progress"><div class="bar" id="bar"></div></div><p id="count" class="small">0 / 7 completed</p><div class="checks" id="checks">
 <label><input type="checkbox" data-id="capsule"> 膠囊列車預約（原提醒日 11/29）</label>
 <label><input type="checkbox" data-id="pass"> Busan Pass BIG 5 方案確認</label>
 <label><input type="checkbox" data-id="insurance"> 旅遊保險辦理</label>
@@ -145,4 +173,162 @@ document.querySelector('#focusBtn').addEventListener('click',()=>{document.body.
 render();
 const boxes=[...document.querySelectorAll('#checks input')];function update(){let n=0;boxes.forEach(b=>{const v=localStorage.getItem('busan-'+b.dataset.id)==='1';b.checked=v;if(v)n++;});document.querySelector('#bar').style.width=(n/boxes.length*100)+'%';document.querySelector('#count').textContent=`${n} / ${boxes.length} completed`;}boxes.forEach(b=>b.addEventListener('change',()=>{localStorage.setItem('busan-'+b.dataset.id,b.checked?'1':'0');update();}));update();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // Project URL and publishable key are intended for browser-side use; access is protected by RLS.
+  const SUPABASE_URL = 'https://rsmbhgcwaxckhttxoxtr.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_XX5a_hbsQWNAWPQZTOYiAg_JZtKHGjE';
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  const status = message => { $('cloudStatus').textContent = message; };
+  let currentUser = null, channel = null, ready = false, pendingDays = {}, pendingChecks = null;
+  let saveTimer = null, applyingRemote = false;
+  const checkIds = ['capsule','pass','insurance','esim','tmoney','luggage','taxi'];
+  const dayIds = Object.keys(seeds);
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function localChecks(){
+    const out={}; checkIds.forEach(id => out[id]=localStorage.getItem('busan-'+id)==='1'); return out;
+  }
+  function paintChecks(values){
+    boxes.forEach(box => { const v=!!values[box.dataset.id]; localStorage.setItem('busan-'+box.dataset.id,v?'1':'0'); });
+    update();
+  }
+  function setSignedIn(user){
+    currentUser=user; $('authArea').classList.toggle('cloud-hidden',!!user);
+    $('signedArea').classList.toggle('cloud-hidden',!user);
+    $('signedEmail').textContent=user ? `已登入：${user.email}` : '';
+  }
+  async function stopRealtime(){
+    ready=false; if(channel){await client.removeChannel(channel);channel=null;}
+  }
+  async function fetchCloud(){
+    const [{data:daysData,error:daysErr},{data:checksData,error:checksErr}] = await Promise.all([
+      client.from('trip_days').select('day_id,data,updated_at'),
+      client.from('trip_checklist').select('item_id,done,updated_at')
+    ]);
+    if(daysErr) throw daysErr; if(checksErr) throw checksErr;
+    return {days:daysData||[],checks:checksData||[]};
+  }
+  function applyCloudSnapshot(snapshot){
+    applyingRemote=true;
+    snapshot.days.forEach(row => { if(dayIds.includes(row.day_id) && row.data) plan[row.day_id]=row.data; });
+    save(); render();
+    const checkMap={}; (snapshot.checks||[]).forEach(row=>checkMap[row.item_id]=!!row.done);
+    paintChecks(checkMap);
+    applyingRemote=false;
+  }
+  async function importLocalToCloud(){
+    if(!currentUser) return;
+    const btn=$('importBtn'); btn.disabled=true;
+    try{
+      status('正在匯入這台裝置的五天行程與待辦清單…');
+      const dayRows=dayIds.map(day_id=>({day_id,data:clone(plan[day_id]),updated_at:new Date().toISOString()}));
+      const checkRows=checkIds.map(item_id=>({item_id,done:localStorage.getItem('busan-'+item_id)==='1',updated_at:new Date().toISOString()}));
+      const {error:e1}=await client.from('trip_days').upsert(dayRows,{onConflict:'day_id'}); if(e1) throw e1;
+      const {error:e2}=await client.from('trip_checklist').upsert(checkRows,{onConflict:'item_id'}); if(e2) throw e2;
+      $('importArea').classList.add('cloud-hidden');
+      status('匯入完成！這份行程已建立在雲端，另一位使用者登入後就能看到。');
+      await startRealtime();
+    }catch(e){status('匯入失敗：'+(e.message||String(e)));}
+    finally{btn.disabled=false;}
+  }
+  async function startRealtime(){
+    await stopRealtime();
+    channel=client.channel('shared-busan-trip')
+      .on('postgres_changes',{event:'*',schema:'public',table:'trip_days'},payload=>{
+        const row=payload.new; if(!row || !dayIds.includes(row.day_id) || !row.data) return;
+        if(same(plan[row.day_id],row.data)) return;
+        if(document.activeElement && $('schedulePanel').contains(document.activeElement)){
+          pendingDays[row.day_id]=row.data; $('pendingArea').classList.remove('cloud-hidden'); return;
+        }
+        plan[row.day_id]=row.data; save(); if(activeDay===row.day_id) render();
+        status('已收到雲端行程更新。');
+      })
+      .on('postgres_changes',{event:'*',schema:'public',table:'trip_checklist'},payload=>{
+        const row=payload.new; if(!row || !checkIds.includes(row.item_id)) return;
+        if(document.activeElement && $('checks').contains(document.activeElement)){
+          pendingChecks=pendingChecks||localChecks(); pendingChecks[row.item_id]=!!row.done; $('pendingArea').classList.remove('cloud-hidden'); return;
+        }
+        const vals=localChecks(); vals[row.item_id]=!!row.done; paintChecks(vals);
+      }).subscribe((state)=>{
+        if(state==='SUBSCRIBED'){ready=true;status('雲端即時同步已連線。');}
+        else if(state==='CHANNEL_ERROR' || state==='TIMED_OUT') status('即時同步連線異常，請重新整理頁面或重新登入。');
+      });
+  }
+  async function afterLogin(user){
+    setSignedIn(user); $('importArea').classList.add('cloud-hidden');
+    status('正在讀取雲端行程…');
+    try{
+      const snapshot=await fetchCloud();
+      if(snapshot.days.length===0){
+        $('importArea').classList.remove('cloud-hidden');
+        status('雲端目前沒有行程資料。請在原本存有正確行程的裝置上，按下「匯入目前裝置行程到雲端」。');
+        return;
+      }
+      if(snapshot.days.length!==dayIds.length){
+        $('importArea').classList.remove('cloud-hidden');
+        status(`雲端目前只有 ${snapshot.days.length}/5 天資料。請確認目前裝置的行程內容後，選擇是否匯入以補齊雲端資料。`);
+        return;
+      }
+      applyCloudSnapshot(snapshot);
+      await startRealtime();
+    }catch(e){status('讀取雲端失敗：'+(e.message||String(e))+'。請確認登入 Email 已加入行程白名單。');}
+  }
+  async function signIn(){
+    const email=$('authEmail').value.trim(),password=$('authPassword').value;
+    if(!email||!password){status('請輸入 Email 和密碼。');return;}
+    status('正在登入…');
+    const {data,error}=await client.auth.signInWithPassword({email,password});
+    if(error){status('登入失敗：'+error.message);return;}
+    await afterLogin(data.user);
+  }
+  $('loginBtn').addEventListener('click',signIn);
+  $('authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
+  $('signupBtn').addEventListener('click',async()=>{
+    const email=$('authEmail').value.trim(),password=$('authPassword').value;
+    if(!email||!password){status('請輸入 Email 和密碼。');return;}
+    if(password.length<6){status('密碼至少需要 6 個字元。');return;}
+    status('正在建立帳號…');
+    const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(error){status('註冊失敗：'+error.message);return;}
+    if(data.session) await afterLogin(data.user);
+    else status('註冊申請已送出！請到 Email 收取 Supabase 確認信，完成驗證後回到網站登入。若收不到信，請檢查垃圾郵件匣。');
+  });
+  $('logoutBtn').addEventListener('click',async()=>{
+    await stopRealtime(); await client.auth.signOut(); setSignedIn(null); $('importArea').classList.add('cloud-hidden'); status('已登出；本機行程仍保留在這台裝置。');
+  });
+  $('importBtn').addEventListener('click',importLocalToCloud);
+  $('applyRemoteBtn').addEventListener('click',()=>{
+    applyingRemote=true; Object.entries(pendingDays).forEach(([id,data])=>plan[id]=data); pendingDays={};
+    if(pendingChecks){paintChecks(pendingChecks);pendingChecks=null;}
+    save();render();applyingRemote=false;$('pendingArea').classList.add('cloud-hidden');status('已套用最新雲端資料。');
+  });
+
+  async function syncDay(id){
+    if(!currentUser||!ready||applyingRemote) return;
+    const {error}=await client.from('trip_days').upsert({day_id:id,data:clone(plan[id]),updated_at:new Date().toISOString()},{onConflict:'day_id'});
+    if(error) status('行程雲端儲存失敗：'+error.message);
+  }
+  function queueDaySync(id){if(!currentUser||!ready||applyingRemote)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>syncDay(id),350);}
+  $('schedulePanel').addEventListener('change',()=>queueDaySync(activeDay));
+  $('schedulePanel').addEventListener('click',e=>{if(e.target.closest('button'))queueDaySync(activeDay);});
+  $('resetSchedule').addEventListener('click',()=>{setTimeout(async()=>{if(!currentUser||!ready)return;for(const id of dayIds)await syncDay(id);},0);});
+  $('checks').addEventListener('change',async e=>{
+    const box=e.target;if(!box.matches('input[type=checkbox]')||!currentUser||!ready)return;
+    const {error}=await client.from('trip_checklist').upsert({item_id:box.dataset.id,done:box.checked,updated_at:new Date().toISOString()},{onConflict:'item_id'});
+    if(error)status('待辦清單雲端儲存失敗：'+error.message);
+  });
+
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'){stopRealtime();setSignedIn(null);}
+    else if(event==='TOKEN_REFRESHED' && session?.user){currentUser=session.user;}
+  });
+  client.auth.getSession().then(({data})=>{if(data.session?.user)afterLogin(data.session.user);});
+})();
+</script>
+
 </body></html>
